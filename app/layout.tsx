@@ -1,6 +1,6 @@
-
 import type { ReactNode } from "react";
 import ThemeProvider from "@/components/ThemeProvider";
+import AppProviders from "@/src/context/AppProviders";
 import "./globals.css";
 
 type Props = {
@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Props) {
     <html suppressHydrationWarning>
       <body className="min-h-screen">
         <ThemeProvider>
-          {children}
+          <AppProviders>{children}</AppProviders>
         </ThemeProvider>
       </body>
     </html>
