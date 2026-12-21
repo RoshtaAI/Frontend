@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeToggle from "./ThemeToggle"; // Disabled for MVP (Light Mode only)
+// import ThemeToggle from "./ThemeToggle"; // Disabled for MVP (Light Mode only)
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -60,7 +60,7 @@ export default function Navbar() {
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-3">
           <LanguageSwitcher />
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
         </div>
       </nav>
     </header>
