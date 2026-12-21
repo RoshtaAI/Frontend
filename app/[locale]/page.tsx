@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <section className="py-12 md:py-16">
       <div className="container-wide">
-        <div className="card mx-auto w-full max-w-3xl overflow-hidden p-6 text-center md:p-10">
+        <div className="card mx-auto w-full overflow-hidden p-6 text-center md:p-10">
           <h1 className="mb-4 text-[length:var(--h1-size)] font-semibold text-[var(--text-primary)]">
             {t("title")}
           </h1>
