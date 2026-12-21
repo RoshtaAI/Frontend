@@ -1,4 +1,3 @@
-
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -6,28 +5,22 @@ export default function AboutPage() {
   const t = useTranslations("AboutPage");
 
   return (
-    <section className="flex min-h-[80vh] items-center justify-center bg-page px-6 py-16">
+    <section className="py-12 md:py-16">
+      <div className="container-medium">
+        <div className="card p-6 text-center md:p-10">
+          <h1 className="mb-4 text-[length:var(--h1-size)] font-semibold text-[var(--text-primary)]">
+            {t("title")}
+          </h1>
 
-      <div className="card w-full max-w-2xl p-10 text-center">
+          <p className="mb-8 text-[length:var(--body-large-size)] leading-8 text-[var(--text-secondary)]">
+            {t("description")}
+          </p>
 
-        <h1 className="mb-6 text-3xl font-bold text-primary">
-          {t("title")}
-        </h1>
-
-        <p className="mb-8 leading-8 text-secondary">
-          {t("description")}
-        </p>
-
-        <Link
-          href="/"
-          prefetch={false}
-          className="primary-button inline-flex items-center justify-center"
-        >
-          {t("backHome")}
-        </Link>
-
+          <Link href="/" prefetch={false} className="btn btn--primary">
+            {t("backHome")}
+          </Link>
+        </div>
       </div>
-
     </section>
   );
 }

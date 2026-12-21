@@ -1,20 +1,30 @@
+"use client";
+
 import { useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeToggle from "./ThemeToggle";
-import Image from "next/image";
+// import ThemeToggle from "./ThemeToggle"; // Disabled for MVP (Light Mode only)
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
+  const pathname = usePathname();
+
+  const isHome = pathname === "/" || /^\/(ar|en)\/?$/.test(pathname);
+  const isAbout = /\/about\/?$/.test(pathname);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-navbar)] bg-[var(--bg-navbar)] shadow-sm backdrop-blur-md">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4">
-        {/* Project Title */}
+    <header className="navbar">
+      <nav
+        aria-label="Primary"
+        className="container-page flex h-full items-center justify-between gap-4"
+      >
+        {/* Brand Lockup */}
         <Link
           href="/"
           prefetch={false}
-          className="hover:text-brand-teal font-medium text-[var(--text-secondary)] transition"
+          className="inline-flex shrink-0 items-center rounded-[var(--radius-sm)]"
         >
           <Image
             src="/images/brand/roshta-logo-transparent-512x512.png"
@@ -22,7 +32,7 @@ export default function Navbar() {
             width={160}
             height={50}
             priority
-            className="h-10 w-auto object-contain"
+            className="no-mirror h-9 w-auto object-contain md:h-10"
           />
         </Link>
 
@@ -31,7 +41,8 @@ export default function Navbar() {
           <Link
             href="/"
             prefetch={false}
-            className="hover:text-brand-teal font-medium text-[var(--text-secondary)] transition"
+            aria-current={isHome ? "page" : undefined}
+            className="text-[length:var(--body-small-size)] font-medium text-[var(--link)] transition-colors hover:text-[var(--link-hover)] hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-[var(--nav-active-text)]"
           >
             {t("home")}
           </Link>
@@ -39,16 +50,17 @@ export default function Navbar() {
           <Link
             href="/about"
             prefetch={false}
-            className="hover:text-brand-teal font-medium text-[var(--text-secondary)] transition"
+            aria-current={isAbout ? "page" : undefined}
+            className="text-[length:var(--body-small-size)] font-medium text-[var(--link)] transition-colors hover:text-[var(--link-hover)] hover:underline aria-[current=page]:font-semibold aria-[current=page]:text-[var(--nav-active-text)]"
           >
             {t("about")}
           </Link>
         </div>
 
         {/* Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <LanguageSwitcher />
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
         </div>
       </nav>
     </header>

@@ -1,28 +1,25 @@
-
 import { useTranslations } from "next-intl";
 
 export default function HomePage() {
   const t = useTranslations("HomePage");
 
   return (
-    <section className="flex min-h-[80vh] items-center justify-center bg-page px-6 py-16">
+    <section className="py-12 md:py-16">
+      <div className="container-wide">
+        <div className="card mx-auto max-w-3xl p-6 text-center md:p-10">
+          <h1 className="mb-4 text-[length:var(--h1-size)] font-semibold text-[var(--text-primary)]">
+            {t("title")}
+          </h1>
 
-      <div className="card w-full max-w-3xl p-10 text-center">
+          <p className="mb-8 text-[length:var(--body-large-size)] leading-8 text-[var(--text-secondary)]">
+            {t("description")}
+          </p>
 
-        <h1 className="mb-4 text-3xl font-bold text-primary">
-          {t("title")}
-        </h1>
-
-        <p className="mb-8 text-secondary leading-8">
-          {t("description")}
-        </p>
-
-        <button className="primary-button">
-          {t("button")}
-        </button>
-
+          <button type="button" className="btn btn--primary">
+            {t("button")}
+          </button>
+        </div>
       </div>
-
     </section>
   );
 }

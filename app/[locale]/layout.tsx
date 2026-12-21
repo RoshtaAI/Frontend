@@ -43,12 +43,14 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+      <div
+        lang={locale}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+        className="flex min-h-dvh flex-col bg-[var(--bg-page)] text-[var(--text-primary)]"
+      >
         <Navbar />
 
-        <main className="min-h-screen">
-          {children}
-        </main>
+        <main className="flex-1">{children}</main>
       </div>
     </NextIntlClientProvider>
   );
