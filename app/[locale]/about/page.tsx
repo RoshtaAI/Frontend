@@ -16,7 +16,11 @@ export default function AboutPage() {
             {t("description")}
           </p>
 
-          <Link href="/" prefetch={false} className="btn btn--primary">
+          <Link
+            href="/"
+            prefetch={false}
+            className="primary-button inline-flex items-center justify-center"
+          >
             {t("backHome")}
           </Link>
         </div>

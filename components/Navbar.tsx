@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
-// import ThemeToggle from "./ThemeToggle"; // Disabled for MVP (Light Mode only)
+import ThemeToggle from "./ThemeToggle"; // Disabled for MVP (Light Mode only)
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -15,10 +15,10 @@ export default function Navbar() {
   const isAbout = /\/about\/?$/.test(pathname);
 
   return (
-    <header className="navbar">
+    <header className="sticky top-0 z-10 h-[var(--navbar-height)] border-b border-[var(--border-navbar)] bg-[var(--bg-navbar)]">
       <nav
         aria-label="Primary"
-        className="container-page flex h-full items-center justify-between gap-4"
+        className="container-custom flex h-full items-center justify-between gap-4"
       >
         {/* Brand Lockup */}
         <Link
@@ -60,7 +60,7 @@ export default function Navbar() {
         {/* Actions */}
         <div className="flex shrink-0 items-center gap-3">
           <LanguageSwitcher />
-          {/* <ThemeToggle /> */}
+          <ThemeToggle />
         </div>
       </nav>
     </header>

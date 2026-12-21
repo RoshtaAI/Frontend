@@ -15,7 +15,7 @@ export default function HomePage() {
             {t("description")}
           </p>
 
-          <button type="button" className="btn btn--primary">
+          <button type="button" className="primary-button">
             {t("button")}
           </button>
         </div>
